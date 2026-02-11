@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  olympics:
+    build: .
+    container_name: bentoxen-olympics
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    labels:
+      # If using Traefik as reverse proxy (adjust as needed)
+      - "traefik.enable=true"
+      - "traefik.http.routers.olympics.rule=Host(`olympics.bentoxen.com`)"
+      - "traefik.http.routers.olympics.entrypoints=websecure"
+      - "traefik.http.routers.olympics.tls.certresolver=letsencrypt"
+      - "traefik.http.services.olympics.loadbalancer.server.port=80"
